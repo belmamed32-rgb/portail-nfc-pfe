@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portail NFC - Fonctionnaires</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+.login-page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0056b3,#0099ff);
+}
+
+.login-box{
+background:white;
+padding:40px;
+width:400px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-box h2{
+text-align:center;
+margin-bottom:25px;
+color:#0056b3;
+}
+
+.login-box input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.login-box button{
+width:100%;
+padding:12px;
+background:#0056b3;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.login-box button:hover{
+background:#003f85;
+}
+
+#app{
+display:none;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:260px;
+height:100%;
+background:#003f85;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+padding:15px;
+margin-bottom:10px;
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+cursor:pointer;
+}
+
+.sidebar ul li:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.main{
+margin-left:260px;
+padding:30px;
+}
+
+.header{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.card h3{
+color:#0056b3;
+margin-bottom:15px;
+}
+
+.content{
+background:white;
+margin-top:20px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th,table td{
+border:1px solid #ddd;
+padding:10px;
+text-align:left;
+}
+
+table th{
+background:#0056b3;
+color:white;
+}
+
+.badge{
+background:green;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<h2>PORTAIL NFC</h2>
+
+<input type="text" id="login" placeholder="Login">
+
+<input type="password" id="password" placeholder="Mot de passe">
+
+<button onclick="login()">
+Se connecter
+</button>
+
+</div>
+
+</div>
+
+<div id="app">
+
+<div class="sidebar">
+
+<h2>BARID AL MAGHRIB</h2>
+
+<ul>
+<li onclick="showPage('dashboard')">
+<i class="fas fa-home"></i> Accueil
+</li>
+
+<li onclick="showPage('admin')">
+<i class="fas fa-folder"></i> Données Administratives
+</li>
+
+<li onclick="showPage('medical')">
+<i class="fas fa-heartbeat"></i> Dossier Médical
+</li>
+
+<li onclick="showPage('restauration')">
+<i class="fas fa-utensils"></i> Restauration
+</li>
+
+<li onclick="showPage('infos')">
+<i class="fas fa-bullhorn"></i> Informations Internes
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+<h2>Bienvenue BEL MADANI MOHAMED AMINE</h2>
+<p>Matricule : BAM-2026-001 | Direction Systèmes d'Information</p>
+</div>
+
+<div id="dashboard" class="page">
+
+<div class="cards">
+
+<div class="card">
+<h3>Carte NFC Active</h3>
+<p><span class="badge">Connectée</span></p>
+</div>
+
+<div class="card">
+<h3>Congés Restants</h3>
+<p>18 jours</p>
+</div>
+
+<div class="card">
+<h3>Menu du Jour</h3>
+<p>Tajine Poulet + Salade</p>
+</div>
+
+<div class="card">
+<h3>Actualités</h3>
+<p>3 nouvelles publications</p>
+</div>
+
+</div>
+
+</div>
+
+<div id="admin" class="page" style="display:none">
+
+<div class="content">
+
+<h2>Données Administratives</h2>
+
+<table>
+
+<tr>
+<th>Information</th>
+<th>Valeur</th>
+</tr>
+
+<tr>
+<td>Nom</td>
+<td>BEL MADANI MOHAMED AMINE</td>
+</tr>
+
+<tr>
+<td>Matricule</td>
+<td>BAM-2026-001</td>
+</tr>
+
+<tr>
+<td>Direction</td>
+<td>DSI</td>
+</tr>
+
+<tr>
+<td>Fonction</td>
+<td>Développeur SI</td>
+</tr>
+
+<tr>
+<td>Ancienneté</td>
+<td>5 ans</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div id="medical" class="page" style="display:none">
+
+<div class="content">
+
+<h2>Dossier Médical</h2>
+
+<table>
+
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+
+<tr>
+<td>Groupe sanguin</td>
+<td>O+</td>
+</tr>
+
+<tr>
+<td>Assurance</td>
+<td>CNOPS</td>
+</tr>
+
+<tr>
+<td>Dernière visite</td>
+<td>12/03/2026</td>
+</tr>
+
+<tr>
+<td>Médecin référent</td>
+<td>Dr Hassan</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div id="restauration" class="page" style="display:none">
+
+<div class="content">
+
+<h2>Restauration Interne</h2>
+
+<table>
+
+<tr>
+<th>Jour</th>
+<th>Menu</th>
+</tr>
+
+<tr>
+<td>Lundi</td>
+<td>Tajine Poulet</td>
+</tr>
+
+<tr>
+<td>Mardi</td>
+<td>Couscous</td>
+</tr>
+
+<tr>
+<td>Mercredi</td>
+<td>Pastilla</td>
+</tr>
+
+<tr>
+<td>Jeudi</td>
+<td>Poisson</td>
+</tr>
+
+<tr>
+<td>Vendredi</td>
+<td>Rfissa</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div id="infos" class="page" style="display:none">
+
+<div class="content">
+
+<h2>Informations Internes</h2>
+
+<ul style="margin-left:20px;line-height:35px;">
+
+<li>Nouvelle procédure RH 2026</li>
+
+<li>Formation Cybersécurité NFC</li>
+
+<li>Mise à jour du portail interne</li>
+
+<li>Événement annuel du Groupe Barid Al-Maghrib</li>
+
+<li>Guide d'utilisation de la carte NFC</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let login=document.getElementById("login").value;
+let password=document.getElementById("password").value;
+
+if(login!=="" && password!==""){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("app").style.display="block";
+
+}else{
+
+alert("Veuillez saisir le login et le mot de passe.");
+
+}
+
+}
+
+function showPage(page){
+
+let pages=document.querySelectorAll('.page');
+
+pages.forEach(p=>{
+p.style.display='none';
+});
+
+document.getElementById(page).style.display='block';
+
+}
+
+</script>
+
+</body>
+</html>
